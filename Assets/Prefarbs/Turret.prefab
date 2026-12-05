@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6274966138306562660}
   - component: {fileID: 1184957572686203339}
   - component: {fileID: 2879519850502832060}
+  - component: {fileID: 815289455844460746}
   m_Layer: 0
   m_Name: Turret
   m_TagString: Untagged
@@ -114,3 +115,18 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &815289455844460746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7468409268849536949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fb8f89f3ce53ac4bb8b97c90a165983, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turret
+  range: 15
+  fireRate: 1
+  damage: 20
