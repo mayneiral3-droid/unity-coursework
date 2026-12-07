@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class  EnemyHealth : MonoBehaviour, IDamageable
+public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] private float maxhealth = 100f;
     float current_health;
@@ -23,9 +23,15 @@ public class  EnemyHealth : MonoBehaviour, IDamageable
                 PlayerMoney.Instance.AddMoney(10);
                 Debug.Log("Начислено 10 монет!");
             }
+            GameManager gm = FindObjectOfType<GameManager>();
+            if (gm != null)
+                gm.OnEnemyDied();
+
 
             Destroy(gameObject);
+
         }
     }
-
 }
+
+
