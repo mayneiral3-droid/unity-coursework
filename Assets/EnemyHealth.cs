@@ -1,37 +1,39 @@
-using System;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
-    [SerializeField] private float maxhealth = 100f;
-    float current_health;
-    public float CurrentHealth => current_health;
+    [SerializeField] private float maxHealth = 100f;
+    private float currentHealth;
+    private bool isDead = false;
+
+    // ВОТ ЭТА СТРОКА РЕШАЕТ ПРОБЛЕМУ С ИНТЕРФЕЙСОМ
+    public float CurrentHealth => currentHealth;
+
     void Start()
     {
-        current_health = maxhealth;
+        currentHealth = maxHealth;
     }
+
     public void TakeDamage(float amount)
     {
-        current_health -= amount;
-        Debug.Log($"Враг ранен! Осталось:{current_health}/{maxhealth}");
+        if (isDead) return;
 
-        if (current_health <= 0f)
+        currentHealth -= amount;
+        Debug.Log($"Враг ранен! Осталось:{currentHealth}/{maxHealth}");
+
+        if (currentHealth <= 0f)
         {
-            // Даем деньги
+            isDead = true;
+
             if (PlayerMoney.Instance != null)
             {
                 PlayerMoney.Instance.AddMoney(10);
-                Debug.Log("Начислено 10 монет!");
             }
-            GameManager gm = FindObjectOfType<GameManager>();
-            if (gm != null)
-                gm.OnEnemyDied();
 
+            GameManager gm = FindObjectOfType<GameManager>();
+            if (gm != null) gm.OnEnemyDied();
 
             Destroy(gameObject);
-
         }
     }
 }
-
-

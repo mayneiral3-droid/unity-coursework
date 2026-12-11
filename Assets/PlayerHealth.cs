@@ -8,18 +8,22 @@ public class PlayerHealth : MonoBehaviour
     void Start()
     {
         currentHealth = maxHealth;
-
     }
 
     public void TakeDamage(int amount)
     {
         currentHealth -= amount;
-        Debug.Log("Здоровье игрока " + currentHealth);
+        Debug.Log("Здоровье игрока: " + currentHealth);
         if (currentHealth <= 0) Die();
     }
+
     void Die()
     {
         GameOverManager.instance.ShowGameOver();
         Time.timeScale = 0f;
     }
+
+ 
+    public float GetHealth() => currentHealth;
+    public float GetMaxHealth() => maxHealth;
 }

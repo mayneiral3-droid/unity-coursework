@@ -3,26 +3,20 @@ using TMPro;
 
 public class WaveUI : MonoBehaviour
 {
-    private TextMeshPro textCompanent;
+    private TextMeshProUGUI textComponent;
     private GameManager gm;
-
 
     void Start()
     {
-        textCompanent = GetComponent<TextMeshPro>();
+        textComponent = GetComponent<TextMeshProUGUI>();
         gm = FindObjectOfType<GameManager>();
-
-
     }
-
 
     void Update()
     {
-        if (gm != null && textCompanent != null)
+        if (gm != null && textComponent != null)
         {
-            textCompanent.text = "Волна: " + gm.CurrentWave;
-
+            textComponent.text = "Волна: " + gm.currentWave;
         }
-
     }
 }
